@@ -3,332 +3,455 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Porto — Manajemen Aset</title>
-<!-- Favicon SVG agar terlihat profesional di tab browser -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Porto \u2014 Manajemen Aset</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0a0a0f;
-    --surface: #111118;
-    --surface2: #17171f;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #f0f0f5;
-    --muted: #8b8b9e; /* Sedikit diterangkan agar lebih mudah dibaca */
-    --subtle: #3a3a4a;
-    --accent: #7c6ef7;
-    --green: #3ecf8e;
-    --red: #f76e6e;
-    --gold: #f5c842;
-    --blue: #4ea8de;
-    --r: 14px;
+    /* === PURPLE-BLUE-WHITE-YELLOW PALETTE === */
+    --bg:        #09090f;
+    --surface:   #0f0f1a;
+    --surface2:  #161625;
+    --surface3:  #1c1c32;
+    --border:    rgba(120,100,255,0.12);
+    --border2:   rgba(120,100,255,0.25);
+    --text:      #f4f4ff;
+    --text2:     #c8c8e8;
+    --muted:     #6e6e9a;
+    --subtle:    #2e2e52;
+
+    /* Accent palette */
+    --violet:    #7c5cfc;
+    --violet2:   #9b7fff;
+    --violet-bg: rgba(124,92,252,0.12);
+    --blue:      #3b82f6;
+    --blue2:     #60a5fa;
+    --blue-bg:   rgba(59,130,246,0.10);
+    --yellow:    #f5c842;
+    --yellow2:   #fde68a;
+    --yellow-bg: rgba(245,200,66,0.10);
+    --cyan:      #22d3ee;
+    --green:     #34d399;
+    --red:       #f87171;
+    --pink:      #e879f9;
+
+    --r: 16px;
     --r2: 12px;
+    --r3: 8px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    font-size: 18px; /* UKURAN DIPERBESAR dari 16px */
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 800px 500px at 0% 0%, rgba(124,92,252,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 600px 400px at 100% 100%, rgba(59,130,246,0.07) 0%, transparent 60%);
+    background-attachment: fixed;
   }
 
-  /* --- LAYOUT --- */
+  /* === LAYOUT === */
   .app {
-    max-width: 940px;
+    max-width: 980px;
     margin: 0 auto;
-    padding: 24px 18px 100px;
+    padding: 28px 20px 120px;
   }
 
-  /* --- HEADER --- */
+  /* === HEADER === */
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 28px;
-    padding-bottom: 18px;
+    margin-bottom: 22px;
+    padding-bottom: 20px;
     border-bottom: 1px solid var(--border);
   }
   .logo {
-    font-size: 26px; /* Diperbesar */
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    color: var(--text);
-  }
-  .logo span { color: var(--accent); }
-  .header-right {
     display: flex;
     align-items: center;
     gap: 10px;
   }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--violet), var(--blue));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -1px;
+    box-shadow: 0 4px 20px rgba(124,92,252,0.4);
+  }
+  .logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  .logo-text span { color: var(--violet2); }
+  .header-right {
+    display: flex; align-items: center; gap: 10px;
+  }
   .live-badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 15px; /* Diperbesar */
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px;
     color: var(--muted);
     background: var(--surface2);
     padding: 6px 14px;
     border-radius: 20px;
     border: 1px solid var(--border);
-    font-family: 'DM Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.3px;
   }
   .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
+    width: 7px; height: 7px; border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 6px var(--green);
+    box-shadow: 0 0 8px var(--green);
     animation: pulse 2s infinite;
+    flex-shrink: 0;
   }
-  @keyframes pulse {
-    0%,100% { opacity:1; } 50% { opacity:0.4; }
-  }
+  @keyframes pulse { 0%,100%{opacity:1;}50%{opacity:0.35;} }
 
-  /* --- TOTAL VALUE --- */
+  /* === TICKER BAR === */
+  .ticker-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 10px 0;
+    margin-bottom: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-bar::before, .ticker-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 60px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .ticker-bar::before { left: 0; background: linear-gradient(to right, var(--surface), transparent); }
+  .ticker-bar::after  { right:0; background: linear-gradient(to left,  var(--surface), transparent); }
+  .ticker-scroll {
+    display: flex; gap: 0;
+    animation: ticker 60s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-scroll:hover { animation-play-state: paused; }
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0 20px;
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .ticker-name {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .ticker-price { color: var(--text); font-weight: 500; }
+  .ticker-chg.up   { color: var(--green); font-size: 11px; }
+  .ticker-chg.down { color: var(--red);   font-size: 11px; }
+
+  /* === TOTAL CARD === */
   .total-card {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16162a 50%, #1a1a2e 100%);
+    background: linear-gradient(135deg,
+      rgba(124,92,252,0.18) 0%,
+      rgba(59,130,246,0.12) 50%,
+      rgba(124,92,252,0.10) 100%);
     border: 1px solid var(--border2);
     border-radius: var(--r);
-    padding: 32px 28px; /* Padding diperbesar */
-    margin-bottom: 24px;
+    padding: 30px 32px;
+    margin-bottom: 18px;
     position: relative;
     overflow: hidden;
   }
   .total-card::before {
     content: '';
     position: absolute;
-    top: -40px; right: -40px;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(124,110,247,0.15) 0%, transparent 70%);
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(124,92,252,0.18) 0%, transparent 65%);
     pointer-events: none;
   }
-  .total-label { font-size: 15px; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .total-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .total-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
   .total-value {
-    font-size: 44px; /* UKURAN DIPERBESAR DARI 36px */
-    font-weight: 600;
+    font-size: 42px;
+    font-weight: 700;
     letter-spacing: -1.5px;
     color: var(--text);
-    font-family: 'DM Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     line-height: 1;
     margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
   }
   .total-meta {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    position: relative; z-index: 1;
   }
   .total-change {
-    font-size: 16px;
-    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
     padding: 5px 14px;
     border-radius: 20px;
     font-weight: 600;
+    letter-spacing: 0.3px;
   }
-  .total-change.pos { background: rgba(62,207,142,0.12); color: var(--green); }
-  .total-change.neg { background: rgba(247,110,110,0.12); color: var(--red); }
-  .last-update { font-size: 14px; color: var(--muted); }
+  .total-change.pos { background: rgba(52,211,153,0.15); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .total-change.neg { background: rgba(248,113,113,0.15); color: var(--red);   border: 1px solid rgba(248,113,113,0.2); }
+  .last-update { font-size: 12.5px; color: var(--muted); }
 
-  /* --- DONUT CHART --- */
+  /* === CHART SECTION === */
   .chart-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 24px;
+    gap: 14px;
+    margin-bottom: 18px;
   }
-  @media (max-width: 600px) {
-    .chart-section { grid-template-columns: 1fr; }
-  }
-  .chart-card {
+  @media (max-width: 580px) { .chart-section { grid-template-columns: 1fr; } }
+
+  .chart-card, .perf-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r);
-    padding: 24px;
+    padding: 22px;
   }
   .card-title {
-    font-size: 15px; /* Diperbesar */
+    font-size: 11px;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 1.2px;
     margin-bottom: 20px;
     font-weight: 600;
   }
   .donut-wrap {
     position: relative;
-    width: 170px; height: 170px; /* Diperbesar */
+    width: 148px; height: 148px;
     margin: 0 auto 20px;
   }
   #donutChart { width: 100%; height: 100%; }
   .donut-center {
-    position: absolute;
-    top: 50%; left: 50%;
+    position: absolute; top: 50%; left: 50%;
     transform: translate(-50%,-50%);
     text-align: center;
   }
-  .donut-center .dc-label { font-size: 14px; color: var(--muted); }
-  .donut-center .dc-val { font-size: 20px; font-weight: 600; color: var(--text); font-family: 'DM Mono', monospace; }
-  .legend { display: flex; flex-direction: column; gap: 10px; }
+  .donut-center .dc-label { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
+  .donut-center .dc-val { font-size: 20px; font-weight: 700; color: var(--text); font-family: 'JetBrains Mono', monospace; }
+  .legend { display: flex; flex-direction: column; gap: 6px; }
   .legend-item {
-    display: flex; align-items: center; gap: 10px;
-    cursor: pointer;
-    border-radius: 8px;
-    padding: 4px 6px;
-    transition: background 0.15s;
+    display: flex; align-items: center; gap: 9px;
+    border-radius: var(--r3); padding: 4px 6px;
+    cursor: pointer; transition: background 0.15s;
   }
   .legend-item:hover { background: var(--surface2); }
-  .legend-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
-  .legend-name { flex: 1; font-size: 16px; }
-  .legend-pct { font-size: 15px; font-family: 'DM Mono', monospace; color: var(--muted); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
+  .legend-name { flex: 1; font-size: 13.5px; color: var(--text2); }
+  .legend-pct { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--muted); }
 
-  /* --- PERFORMANCE (BAR LIST) --- */
-  .bar-list { display: flex; flex-direction: column; gap: 16px; }
+  .bar-list { display: flex; flex-direction: column; gap: 14px; }
   .bar-item { display: flex; flex-direction: column; gap: 6px; }
   .bar-header { display: flex; justify-content: space-between; align-items: center; }
-  .bar-name { font-size: 16px; color: var(--muted); }
-  .bar-val { font-size: 15px; font-family: 'DM Mono', monospace; color: var(--text); font-weight: 500;}
+  .bar-name { font-size: 13.5px; color: var(--text2); }
+  .bar-val { font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text); }
   .bar-track {
-    height: 6px;
+    height: 4px;
     background: var(--surface2);
-    border-radius: 3px;
+    border-radius: 2px;
     overflow: hidden;
   }
   .bar-fill {
-    height: 100%;
-    border-radius: 3px;
-    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    height: 100%; border-radius: 2px;
+    transition: width 0.9s cubic-bezier(0.4,0,0.2,1);
   }
 
-  /* --- TABS --- */
+  /* === TABS === */
   .tabs {
-    display: flex;
-    gap: 6px;
+    display: flex; gap: 3px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 6px;
-    margin-bottom: 24px;
+    border-radius: var(--r2);
+    padding: 5px;
+    margin-bottom: 16px;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
-    flex: 1;
-    min-width: fit-content;
-    padding: 12px 16px; /* Padding diperbesar */
-    border: none;
-    background: transparent;
+    flex: 1; min-width: fit-content;
+    padding: 9px 14px;
+    border: none; background: transparent;
     color: var(--muted);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px; /* Diperbesar */
-    font-weight: 500;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13.5px; font-weight: 500;
+    border-radius: var(--r3);
+    cursor: pointer; transition: all 0.2s;
     white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 5px;
   }
   .tab-btn.active {
-    background: var(--surface2);
-    color: var(--text);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    background: linear-gradient(135deg, var(--violet-bg), var(--blue-bg));
+    color: var(--violet2);
+    border: 1px solid var(--border2);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    font-weight: 600;
   }
-  .tab-icon { font-size: 18px; }
+  .tab-icon { font-size: 14px; }
 
-  /* --- ASSET LIST --- */
+  /* === ASSETS HEADER === */
   .assets-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
   }
-  .assets-title { font-size: 18px; color: var(--text); font-weight: 600; }
+  .assets-title { font-size: 15px; color: var(--muted); font-weight: 500; }
   .btn-add {
     display: flex; align-items: center; gap: 6px;
-    padding: 10px 18px;
-    background: var(--accent);
+    padding: 9px 18px;
+    background: linear-gradient(135deg, var(--violet), var(--blue));
     color: #fff;
     border: none;
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
+    border-radius: var(--r3);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px; font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s, transform 0.15s;
+    box-shadow: 0 4px 16px rgba(124,92,252,0.35);
+    letter-spacing: 0.2px;
   }
-  .btn-add:hover { opacity: 0.85; }
+  .btn-add:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-add:active { transform: translateY(0); }
 
+  /* === ASSET CARD === */
   .asset-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r2);
-    padding: 20px; /* Padding diperbesar */
-    margin-bottom: 12px;
+    padding: 16px 18px;
+    margin-bottom: 8px;
     display: grid;
-    grid-template-columns: 48px 1fr auto;
-    gap: 16px;
+    grid-template-columns: 44px 1fr auto;
+    gap: 14px;
     align-items: center;
-    transition: border-color 0.2s, background 0.2s;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
     cursor: pointer;
     position: relative;
   }
-  .asset-card:hover { border-color: var(--border2); background: var(--surface2); }
+  .asset-card:hover {
+    border-color: var(--border2);
+    background: var(--surface2);
+    transform: translateX(2px);
+  }
   .asset-icon {
-    width: 48px; height: 48px;
+    width: 44px; height: 44px;
     border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
+    font-size: 20px;
     flex-shrink: 0;
   }
-  .asset-name { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 4px; } /* Diperbesar */
-  .asset-sub { font-size: 15px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .asset-name { font-size: 15.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .asset-sub  { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
   .asset-right { text-align: right; }
-  .asset-value { font-size: 18px; font-weight: 600; color: var(--text); font-family: 'DM Mono', monospace; margin-bottom: 4px; } /* Diperbesar */
-  .asset-change {
-    font-size: 14px;
-    font-family: 'DM Mono', monospace;
-    font-weight: 500;
+  .asset-value {
+    font-size: 15.5px; font-weight: 600;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 3px;
   }
+  .asset-change { font-size: 12.5px; font-family: 'JetBrains Mono', monospace; font-weight: 500; }
   .pos { color: var(--green); }
   .neg { color: var(--red); }
   .neu { color: var(--muted); }
+
   .asset-actions {
-    position: absolute;
-    right: 16px; top: 50%;
+    position: absolute; right: 14px; top: 50%;
     transform: translateY(-50%);
-    display: none;
-    gap: 8px;
+    display: none; gap: 6px;
   }
   .asset-card:hover .asset-actions { display: flex; }
   .asset-value-wrap { display: flex; flex-direction: column; align-items: flex-end; }
   .btn-icon {
-    width: 38px; height: 38px;
+    width: 32px; height: 32px;
     border: 1px solid var(--border2);
     background: var(--surface);
     border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background 0.15s;
+    cursor: pointer; font-size: 13px;
+    transition: background 0.15s, border-color 0.15s;
   }
   .btn-icon:hover { background: var(--surface2); }
-  .btn-icon.del:hover { background: rgba(247,110,110,0.12); border-color: var(--red); color: var(--red); }
+  .btn-icon.del:hover { background: rgba(248,113,113,0.12); border-color: var(--red); }
 
-  /* --- MODAL --- */
+  /* === SECTION DIVIDER === */
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--subtle);
+    margin: 20px 0 8px;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* === SAVINGS CARD === */
+  .savings-info {
+    background: linear-gradient(135deg, rgba(245,200,66,0.08), rgba(245,164,66,0.04));
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: var(--r2);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .savings-info .si-icon { font-size: 24px; }
+  .savings-info .si-text { flex: 1; }
+  .savings-info .si-rate { font-size: 15px; color: var(--yellow); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .savings-info .si-label { font-size: 11.5px; color: var(--muted); letter-spacing: 0.3px; }
+  .savings-info .si-earned { font-size: 16px; font-family: 'JetBrains Mono', monospace; color: var(--yellow); font-weight: 600; }
+
+  /* === EMPTY STATE === */
+  .empty { text-align: center; padding: 52px 20px; color: var(--muted); }
+  .empty .e-icon { font-size: 38px; margin-bottom: 14px; opacity: 0.4; }
+  .empty p { font-size: 15px; line-height: 1.7; }
+
+  /* === MODAL === */
   .overlay {
     position: fixed; inset: 0;
-    background: rgba(0,0,0,0.8);
-    backdrop-filter: blur(5px);
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(6px);
     z-index: 100;
-    display: none;
-    align-items: center;
-    justify-content: center;
+    display: none; align-items: center; justify-content: center;
     padding: 16px;
   }
   .overlay.show { display: flex; }
@@ -336,156 +459,89 @@
     background: var(--surface);
     border: 1px solid var(--border2);
     border-radius: var(--r);
-    padding: 30px;
-    width: 100%;
-    max-width: 460px;
+    padding: 28px;
+    width: 100%; max-width: 440px;
     animation: slideUp 0.25s ease;
-    max-height: 90vh;
-    overflow-y: auto;
+    max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(124,92,252,0.1);
   }
   @keyframes slideUp {
-    from { transform: translateY(20px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
   }
-  .modal-title { font-size: 22px; font-weight: 600; margin-bottom: 24px; }
-  .form-group { margin-bottom: 18px; }
-  .form-label { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; display: block; margin-bottom: 8px; font-weight: 500;}
+  .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 24px; color: var(--text); }
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    display: block; margin-bottom: 8px; font-weight: 600;
+  }
   .form-input, .form-select {
-    width: 100%;
-    padding: 14px 16px; /* Bidang input lebih besar */
+    width: 100%; padding: 12px 14px;
     background: var(--surface2);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--r3);
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .form-input:focus, .form-select:focus { border-color: var(--accent); }
+  .form-input:focus, .form-select:focus {
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px rgba(124,92,252,0.15);
+  }
   .form-select option { background: var(--surface2); }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .modal-footer { display: flex; gap: 12px; margin-top: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-footer { display: flex; gap: 10px; margin-top: 24px; }
   .btn-cancel {
-    flex: 1; padding: 14px;
+    flex: 1; padding: 12px;
     background: var(--surface2);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s;
+    border-radius: var(--r3);
+    color: var(--muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
   }
-  .btn-cancel:hover { background: var(--subtle); }
+  .btn-cancel:hover { color: var(--text); border-color: var(--border2); }
   .btn-save {
-    flex: 2; padding: 14px;
-    background: var(--accent);
-    border: none;
-    border-radius: 8px;
+    flex: 2; padding: 12px;
+    background: linear-gradient(135deg, var(--violet), var(--blue));
+    border: none; border-radius: var(--r3);
     color: #fff;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: opacity 0.2s;
+    box-shadow: 0 4px 14px rgba(124,92,252,0.3);
   }
-  .btn-save:hover { opacity: 0.85; }
+  .btn-save:hover { opacity: 0.88; }
+  .form-hint { font-size: 12px; color: var(--muted); margin-top: 5px; font-style: italic; }
 
-  /* --- SAVINGS CARD --- */
-  .savings-info {
-    background: linear-gradient(135deg, rgba(245,200,66,0.08), rgba(245,164,66,0.05));
-    border: 1px solid rgba(245,200,66,0.2);
-    border-radius: var(--r2);
-    padding: 20px;
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .savings-info .si-icon { font-size: 28px; }
-  .savings-info .si-text { flex: 1; }
-  .savings-info .si-rate { font-size: 16px; color: var(--gold); font-family: 'DM Mono', monospace; font-weight: 600; margin-top: 2px;}
-  .savings-info .si-label { font-size: 14px; color: var(--muted); }
-  .savings-info .si-earned { font-size: 18px; font-family: 'DM Mono', monospace; color: var(--gold); font-weight: 600; margin-top: 2px;}
-
-  /* --- EMPTY STATE --- */
-  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
-  .empty .e-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
-  .empty p { font-size: 16px; line-height: 1.6; }
-
-  /* --- PRICE TICKER --- */
-  .ticker-bar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 18px;
-    margin-bottom: 24px;
-    overflow: hidden;
-    position: relative;
-  }
-  .ticker-scroll {
-    display: flex;
-    gap: 32px;
-    animation: ticker 40s linear infinite;
-    white-space: nowrap;
-  }
-  .ticker-scroll:hover { animation-play-state: paused; }
-  @keyframes ticker {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  .ticker-item {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 15px; font-family: 'DM Mono', monospace;
-    flex-shrink: 0;
-  }
-  .ticker-name { color: var(--muted); font-weight: 500;}
-  .ticker-price { color: var(--text); }
-
-  /* --- TOAST --- */
+  /* === TOAST === */
   .toast {
-    position: fixed;
-    bottom: 32px; left: 50%;
-    transform: translateX(-50%) translateY(100px);
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
     background: var(--surface2);
     border: 1px solid var(--border2);
-    border-radius: 10px;
-    padding: 14px 26px;
-    font-size: 16px;
-    font-weight: 500;
-    z-index: 200;
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: var(--r2);
+    padding: 13px 24px;
+    font-size: 14.5px; z-index: 200;
+    transition: transform 0.3s ease;
     white-space: nowrap;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
-  /* --- SECTION DIVIDER --- */
-  .section-label {
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--subtle);
-    margin: 24px 0 12px;
-    font-weight: 600;
-  }
+  /* === SCROLLBAR === */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--subtle); border-radius: 2px; }
 
-  .form-hint {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 6px;
-    font-style: italic;
-  }
-
-  /* Mobile adjustments */
-  @media (max-width: 480px) {
-    .total-value { font-size: 36px; }
-    body { font-size: 16px; }
-    .asset-name { font-size: 16px; }
-    .asset-value { font-size: 16px; }
-    .asset-actions { display: flex; position: static; transform: none; margin-top: 10px; justify-content: flex-end; grid-column: span 3; }
+  /* === MOBILE === */
+  @media (max-width: 420px) {
+    .total-value { font-size: 32px; }
+    .app { padding: 18px 14px 100px; }
+    .total-card { padding: 22px 20px; }
   }
 </style>
 </head>
@@ -494,17 +550,18 @@
 
   <!-- HEADER -->
   <header>
-    <div class="logo">porto<span>.</span></div>
+    <div class="logo">
+      <div class="logo-mark">P</div>
+      <div class="logo-text">porto<span>.</span>ku</div>
+    </div>
     <div class="header-right">
-      <div class="live-badge"><span class="dot"></span><span id="rateLabel">USD/IDR —</span></div>
+      <div class="live-badge"><span class="dot"></span><span id="rateLabel">USD/IDR \u2014</span></div>
     </div>
   </header>
 
   <!-- TICKER -->
   <div class="ticker-bar">
-    <div class="ticker-scroll" id="tickerScroll">
-      <!-- diisi oleh JS -->
-    </div>
+    <div class="ticker-scroll" id="tickerScroll"><!-- JS --></div>
   </div>
 
   <!-- TOTAL VALUE -->
@@ -513,7 +570,7 @@
     <div class="total-value" id="totalValue">Rp 0</div>
     <div class="total-meta">
       <div class="total-change pos" id="totalChange">+0%</div>
-      <div class="last-update" id="lastUpdate">Memuat harga real-time...</div>
+      <div class="last-update" id="lastUpdate">Memuat harga\u2026</div>
     </div>
   </div>
 
@@ -538,29 +595,29 @@
 
   <!-- TABS -->
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('all',this)"><span class="tab-icon">📊</span>Semua</button>
-    <button class="tab-btn" onclick="switchTab('crypto',this)"><span class="tab-icon">₿</span>Crypto</button>
-    <button class="tab-btn" onclick="switchTab('gold',this)"><span class="tab-icon">🪙</span>Emas</button>
-    <button class="tab-btn" onclick="switchTab('stock',this)"><span class="tab-icon">📈</span>Saham</button>
-    <button class="tab-btn" onclick="switchTab('savings',this)"><span class="tab-icon">🏦</span>Tabungan</button>
-    <button class="tab-btn" onclick="switchTab('cash',this)"><span class="tab-icon">💵</span>Kas</button>
+    <button class="tab-btn active" onclick="switchTab('all',this)"><span class="tab-icon">\ud83d\udcca</span>Semua</button>
+    <button class="tab-btn" onclick="switchTab('crypto',this)"><span class="tab-icon">\u20bf</span>Crypto</button>
+    <button class="tab-btn" onclick="switchTab('gold',this)"><span class="tab-icon">\ud83e\ude99</span>Emas</button>
+    <button class="tab-btn" onclick="switchTab('stock',this)"><span class="tab-icon">\ud83d\udcc8</span>Saham</button>
+    <button class="tab-btn" onclick="switchTab('savings',this)"><span class="tab-icon">\ud83c\udfe6</span>Tabungan</button>
+    <button class="tab-btn" onclick="switchTab('cash',this)"><span class="tab-icon">\ud83d\udcb5</span>Kas</button>
   </div>
 
   <!-- ADD BUTTON -->
   <div class="assets-header">
     <div class="assets-title" id="assetTabLabel">Semua Aset</div>
-    <button class="btn-add" onclick="openModal()">＋ Tambah</button>
+    <button class="btn-add" onclick="openModal()">\uff0b Tambah</button>
   </div>
 
-  <!-- SAVINGS INFO (ditampilkan saat tab = savings) -->
+  <!-- SAVINGS INFO -->
   <div class="savings-info" id="savingsInfoBox" style="display:none">
-    <div class="si-icon">💰</div>
+    <div class="si-icon">\ud83d\udcb0</div>
     <div class="si-text">
-      <div class="si-label">Rata-rata Bunga</div>
-      <div class="si-rate" id="avgRateLabel">— % p.a.</div>
+      <div class="si-label">Bunga Tabungan (rata-rata / bulan)</div>
+      <div class="si-rate" id="avgRateLabel">\u2014 % / bulan</div>
     </div>
-    <div style="text-align: right;">
-      <div class="si-label">Bunga Terkumpul</div>
+    <div>
+      <div class="si-label" style="text-align:right">Bunga Terkumpul</div>
       <div class="si-earned" id="totalInterest">Rp 0</div>
     </div>
   </div>
@@ -577,17 +634,17 @@
       <div class="form-group">
         <label class="form-label">Kategori</label>
         <select class="form-select" id="fCategory" onchange="onCategoryChange()">
-          <option value="crypto">₿ Crypto</option>
-          <option value="gold">🪙 Emas</option>
-          <option value="stock">📈 Saham (IDX)</option>
-          <option value="savings">🏦 Tabungan/Deposito</option>
-          <option value="cash">💵 Kas/Tunai</option>
+          <option value="crypto">\u20bf Crypto</option>
+          <option value="gold">\ud83e\ude99 Emas</option>
+          <option value="stock">\ud83d\udcc8 Saham (IDX)</option>
+          <option value="savings">\ud83c\udfe6 Tabungan</option>
+          <option value="cash">\ud83d\udcb5 Kas</option>
         </select>
       </div>
 
       <div class="form-group" id="fNameGroup">
         <label class="form-label">Nama / Simbol</label>
-        <input class="form-input" id="fName" placeholder="e.g. Bitcoin, BTC" list="symbolSuggest">
+        <input class="form-input" id="fName" placeholder="e.g. BTC, ETH, SOL" list="symbolSuggest">
         <datalist id="symbolSuggest"></datalist>
       </div>
 
@@ -612,14 +669,13 @@
 
       <div class="form-group" id="fMonthsGroup" style="display:none">
         <label class="form-label">Durasi Menabung (bulan)</label>
-        <input class="form-input" id="fMonths" type="number" placeholder="Berapa lama disimpan?" min="0">
+        <input class="form-input" id="fMonths" type="number" placeholder="0" min="0">
       </div>
 
-      <!-- Field Bunga Tabungan yang Fleksibel -->
       <div class="form-group" id="fRateGroup" style="display:none">
-        <label class="form-label">Bunga per Tahun (% p.a)</label>
-        <input class="form-input" id="fRate" type="number" step="0.01" placeholder="Contoh: 4.5" min="0" max="100">
-        <div class="form-hint">Contoh: Deposito 4.5%, Tabungan Bank 1.2%, SBN 6.5%</div>
+        <label class="form-label">Bunga per Bulan (%)</label>
+        <input class="form-input" id="fRate" type="number" step="0.01" placeholder="contoh: 0.5" min="0" max="100">
+        <div class="form-hint">Contoh: BCA 0.33% / bulan, Deposito ~0.5% / bulan</div>
       </div>
 
       <div class="modal-footer">
@@ -639,67 +695,104 @@
 // DATA
 // ============================================================
 let assets = JSON.parse(localStorage.getItem('porto_assets') || '[]');
-let prices = {}; // symbol -> IDR price
-let usdIdr = 16300; // fallback default
-let activeTab = 'all';
-let editMode = false;
+let prices = {};
+let usdIdr  = 16400; // Apr 2025 fallback
+let activeTab  = 'all';
+let editMode   = false;
+let tickerData = []; // {name, val, chg}
 
 const CATEGORY_META = {
-  crypto: { label: 'Crypto',   icon: '₿',  color: '#7c6ef7' },
-  gold:   { label: 'Emas',     icon: '🪙', color: '#f5c842' },
-  stock:  { label: 'Saham',    icon: '📈', color: '#4ea8de' },
-  savings:{ label: 'Tabungan', icon: '🏦', color: '#3ecf8e' },
-  cash:   { label: 'Kas',      icon: '💵', color: '#8b8b9e' },
+  crypto:  { label: 'Crypto',    icon: '\u20bf',  color: '#7c5cfc' },
+  gold:    { label: 'Emas',      icon: '\ud83e\ude99', color: '#f5c842' },
+  stock:   { label: 'Saham',     icon: '\ud83d\udcc8', color: '#3b82f6' },
+  savings: { label: 'Tabungan',  icon: '\ud83c\udfe6', color: '#34d399' },
+  cash:    { label: 'Kas',       icon: '\ud83d\udcb5', color: '#6e6e9a' },
 };
 
-// Crypto: CoinGecko IDs -> symbol
+// CoinGecko IDs -> symbol (LENGKAP)
 const CRYPTO_MAP = {
-  bitcoin: 'BTC', ethereum: 'ETH', binancecoin: 'BNB',
-  solana: 'SOL', ripple: 'XRP', cardano: 'ADA',
-  dogecoin: 'DOGE', polkadot: 'DOT', 'shiba-inu': 'SHIB',
-  avalanche: 'AVAX', chainlink: 'LINK', 'matic-network': 'MATIC',
-  uniswap: 'UNI', litecoin: 'LTC', 'bitcoin-cash': 'BCH',
-  tron: 'TRX', stellar: 'XLM', 'near': 'NEAR', 'aptos': 'APT',
-  sui: 'SUI', pepe: 'PEPE', 'bonk': 'BONK',
+  bitcoin:          'BTC',
+  ethereum:         'ETH',
+  binancecoin:      'BNB',
+  solana:           'SOL',
+  ripple:           'XRP',
+  cardano:          'ADA',
+  dogecoin:         'DOGE',
+  polkadot:         'DOT',
+  'shiba-inu':      'SHIB',
+  avalanche:        'AVAX',
+  chainlink:        'LINK',
+  'matic-network':  'MATIC',
+  uniswap:          'UNI',
+  litecoin:         'LTC',
+  'bitcoin-cash':   'BCH',
+  tron:             'TRX',
+  stellar:          'XLM',
+  near:             'NEAR',
+  aptos:            'APT',
+  sui:              'SUI',
+  pepe:             'PEPE',
+  bonk:             'BONK',
+  'internet-computer': 'ICP',
+  filecoin:         'FIL',
+  cosmos:           'ATOM',
+  'arbitrum':       'ARB',
+  optimism:         'OP',
+  'injective-protocol': 'INJ',
+  render:           'RNDR',
+  'fetch-ai':       'FET',
+  'the-sandbox':    'SAND',
+  decentraland:     'MANA',
+  aave:             'AAVE',
+  maker:            'MKR',
+  'the-graph':      'GRT',
+  'lido-dao':       'LDO',
+  'curve-dao-token':'CRV',
+  floki:            'FLOKI',
+  worldcoin:        'WLD',
+  sei:              'SEI',
+  'starknet':       'STRK',
+  jupiter:          'JUP',
+  'pyth-network':   'PYTH',
+  'jito-governance-token': 'JTO',
 };
 
-// Gold fallback estimate (IDR/gram)
-let goldPriceIDR = 1450000; 
-
-// Stock price cache (IDX)
-let stockPrices = {}; 
+let goldPriceIDR = 1850000; // fallback Apr 2025 (harga emas ~$3200/oz)
+let stockPrices  = {};
 
 // ============================================================
 // FETCH PRICES
 // ============================================================
 async function fetchPrices() {
-  // 1. Ambil Kurs USD/IDR
+  // 1. USD/IDR
   try {
-    const fxRes = await fetch('https://open.er-api.com/v6/latest/USD');
-    if (fxRes.ok) {
-      const fxData = await fxRes.json();
-      usdIdr = fxData.rates?.IDR || usdIdr;
+    const r = await fetch('https://open.er-api.com/v6/latest/USD');
+    if (r.ok) {
+      const d = await r.json();
+      usdIdr = d.rates?.IDR || usdIdr;
       document.getElementById('rateLabel').textContent = `USD ${fmt(usdIdr,0)}`;
     }
-  } catch(e) { console.log("Gagal fetch kurs USD"); }
+  } catch(e) {}
 
-  // 2. Crypto via CoinGecko (Gratis)
+  // 2. Crypto via CoinGecko (with change 24h)
   try {
     const ids = Object.keys(CRYPTO_MAP).join(',');
-    const cgRes = await fetch(
-      `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=idr`,
+    const r = await fetch(
+      `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`,
       { headers: { 'Accept': 'application/json' } }
     );
-    if (cgRes.ok) {
-      const cgData = await cgRes.json();
+    if (r.ok) {
+      const d = await r.json();
       for (const [id, sym] of Object.entries(CRYPTO_MAP)) {
-        if (cgData[id]?.idr) prices[sym] = cgData[id].idr;
+        if (d[id]?.usd) {
+          prices[sym] = d[id].usd * usdIdr;
+          prices[sym + '_chg'] = d[id].usd_24h_change || 0;
+        }
       }
     }
-  } catch(e) { console.log("Gagal fetch Crypto"); }
+  } catch(e) {}
 
-  // 3. Harga Emas Dunia (Akurasi Tinggi menggunakan nilai PAXG/IDR)
-  // PAX Gold (PAXG) dipatok 1:1 terhadap 1 Troy Ounce Emas
+  // 3. Gold
   await fetchGoldPrice();
 
   updateLastUpdate();
@@ -707,541 +800,56 @@ async function fetchPrices() {
 }
 
 async function fetchGoldPrice() {
+  // Source A: goldprice.org
   try {
-    // Kita langsung minta harga IDR dari 1 Troy Ounce Emas ke CoinGecko
-    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pax-gold&vs_currencies=idr');
-    if (res.ok) {
-      const d = await res.json();
-      const idrPerOz = d?.['pax-gold']?.idr;
-      if (idrPerOz && idrPerOz > 10000000) { // Validasi dasar (>10 Juta per Oz)
-        // 1 Troy Ounce = 31.1034768 gram
-        goldPriceIDR = idrPerOz / 31.1034768;
+    const r = await fetch('https://data-asg.goldprice.org/dbXRates/USD');
+    if (r.ok) {
+      const d = await r.json();
+      const usdPerOz = d?.items?.[0]?.xauPrice;
+      if (usdPerOz > 1000) {
+        goldPriceIDR = (usdPerOz / 31.1035) * usdIdr;
         prices['XAU'] = goldPriceIDR;
         return;
       }
     }
-  } catch(e) { console.warn("Gagal fetch harga Emas Realtime", e); }
-
-  // Fallback jika API gagal (di-set ke harga wajar saat ini)
+  } catch(e) {}
+  // Source B: PAXG via CoinGecko
+  try {
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pax-gold&vs_currencies=usd&include_24hr_change=true');
+    if (r.ok) {
+      const d = await r.json();
+      const usdPerOz = d?.['pax-gold']?.usd;
+      if (usdPerOz > 1000) {
+        goldPriceIDR = (usdPerOz / 31.1035) * usdIdr;
+        prices['XAU'] = goldPriceIDR;
+        prices['XAU_chg'] = d?.['pax-gold']?.usd_24h_change || 0;
+        return;
+      }
+    }
+  } catch(e) {}
   prices['XAU'] = goldPriceIDR;
 }
 
 function updateLastUpdate() {
-  const now = new Date();
+  const n = new Date();
   document.getElementById('lastUpdate').textContent =
-    `Diperbarui ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+    `Diperbarui ${n.getHours().toString().padStart(2,'0')}:${n.getMinutes().toString().padStart(2,'0')}`;
 }
 
 // ============================================================
-// ASSET VALUE CALCULATION
+// ASSET VALUE CALC
 // ============================================================
-function getAssetValueIDR(asset) {
-  if (asset.category === 'cash') {
-    return asset.currency === 'USD' ? asset.amount * usdIdr : asset.amount;
-  }
-  if (asset.category === 'savings') {
-    const months = asset.months || 0;
-    // Bunga yang disimpan adalah bunga per TAHUN (p.a). 
-    // Kita ubah menjadi bunga per bulan untuk compound per bulan
-    const annualRate = asset.interestRate || 0; 
-    const ratePerMonth = (annualRate / 100) / 12; 
-    const totalSavings = asset.amount * Math.pow(1 + ratePerMonth, months);
-    return asset.currency === 'USD' ? totalSavings * usdIdr : totalSavings;
-  }
-  if (asset.category === 'gold') {
-    return asset.amount * (prices['XAU'] || goldPriceIDR);
-  }
-  if (asset.category === 'crypto') {
-    const sym = asset.symbol?.toUpperCase();
-    const p = prices[sym];
-    if (p) return asset.amount * p;
-    return asset.amount * (asset.manualPrice || 0);
-  }
-  if (asset.category === 'stock') {
-    // Saham IDX: 1 lot = 100 lembar
-    const p = stockPrices[asset.symbol?.toUpperCase()] || asset.manualPrice || 0;
-    return asset.amount * 100 * p;
-  }
-  return 0;
-}
-
-function getBuyValueIDR(asset) {
-  if (!asset.buyPrice) return 0;
-  if (asset.category === 'gold') return asset.amount * asset.buyPrice;
-  if (asset.category === 'crypto') return asset.amount * asset.buyPrice;
-  if (asset.category === 'stock') return asset.amount * 100 * asset.buyPrice;
-  return asset.buyPrice;
-}
-
-function getPnLPct(asset) {
-  const cur = getAssetValueIDR(asset);
-  const buy = getBuyValueIDR(asset);
-  if (!buy) return null;
-  return ((cur - buy) / buy) * 100;
-}
-
-// ============================================================
-// RENDER
-// ============================================================
-function renderAll() {
-  renderTotal();
-  renderDonut();
-  renderBars();
-  renderAssets();
-  renderTicker();
-}
-
-function fmt(n, dec=0) {
-  if (isNaN(n) || n === null) return '0';
-  if (n >= 1e12) return (n/1e12).toFixed(1) + 'T';
-  if (n >= 1e9) return (n/1e9).toFixed(1) + 'M';
-  if (n >= 1e6) return (n/1e6).toFixed(1) + 'Jt';
-  return new Intl.NumberFormat('id-ID', {minimumFractionDigits: dec, maximumFractionDigits: dec}).format(n);
-}
-function fmtFull(n) {
-  return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(n));
-}
-
-function renderTotal() {
-  const total = assets.reduce((s, a) => s + getAssetValueIDR(a), 0);
-  const totalBuy = assets.reduce((s, a) => s + getBuyValueIDR(a), 0);
-  document.getElementById('totalValue').textContent = fmtFull(total);
-  document.getElementById('totalAssets').textContent = assets.length;
-  if (totalBuy > 0) {
-    const pct = ((total - totalBuy) / totalBuy * 100).toFixed(2);
-    const el = document.getElementById('totalChange');
-    const pos = parseFloat(pct) >= 0;
-    el.textContent = (pos ? '+' : '') + pct + '%';
-    el.className = 'total-change ' + (pos ? 'pos' : 'neg');
-  } else {
-    const el = document.getElementById('totalChange');
-    el.textContent = '+0%';
-    el.className = 'total-change pos';
-  }
-}
-
-function renderDonut() {
-  const categories = ['crypto','gold','stock','savings','cash'];
-  const vals = {};
-  let total = 0;
-  categories.forEach(c => {
-    vals[c] = assets.filter(a => a.category === c).reduce((s,a) => s + getAssetValueIDR(a), 0);
-    total += vals[c];
-  });
-
-  const svg = document.getElementById('donutChart');
-  svg.innerHTML = '';
-  const cx = 70, cy = 70, r = 56, ir = 38;
-  let start = -Math.PI / 2;
-
-  if (total === 0) {
-    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    circle.setAttribute('cx', cx); circle.setAttribute('cy', cy);
-    circle.setAttribute('r', r); circle.setAttribute('fill','none');
-    circle.setAttribute('stroke','#1e1e2e'); circle.setAttribute('stroke-width','18');
-    svg.appendChild(circle);
-    document.getElementById('donutLegend').innerHTML = '';
-    document.getElementById('barList').innerHTML = '';
-    return;
-  }
-
-  const legendEl = document.getElementById('donutLegend');
-  legendEl.innerHTML = '';
-
-  categories.forEach(c => {
-    const val = vals[c];
-    if (val === 0) return;
-    const pct = val / total;
-    const angle = pct * Math.PI * 2;
-    const end = start + angle;
-    const gap = 0.04;
-    const x1 = cx + Math.cos(start + gap) * r;
-    const y1 = cy + Math.sin(start + gap) * r;
-    const x2 = cx + Math.cos(end - gap) * r;
-    const y2 = cy + Math.sin(end - gap) * r;
-    const x3 = cx + Math.cos(end - gap) * ir;
-    const y3 = cy + Math.sin(end - gap) * ir;
-    const x4 = cx + Math.cos(start + gap) * ir;
-    const y4 = cy + Math.sin(start + gap) * ir;
-    const large = angle > Math.PI ? 1 : 0;
-    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d', `M${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2} L${x3},${y3} A${ir},${ir} 0 ${large},0 ${x4},${y4} Z`);
-    path.setAttribute('fill', CATEGORY_META[c].color);
-    path.setAttribute('opacity','0.9');
-    svg.appendChild(path);
-    start = end;
-
-    const li = document.createElement('div');
-    li.className = 'legend-item';
-    li.innerHTML = `
-      <div class="legend-dot" style="background:${CATEGORY_META[c].color}"></div>
-      <span class="legend-name">${CATEGORY_META[c].label}</span>
-      <span class="legend-pct">${(pct*100).toFixed(1)}%</span>
-    `;
-    legendEl.appendChild(li);
-  });
-}
-
-function renderBars() {
-  const categories = ['crypto','gold','stock','savings','cash'];
-  const vals = {};
-  let total = 0;
-  categories.forEach(c => {
-    vals[c] = assets.filter(a => a.category === c).reduce((s,a) => s + getAssetValueIDR(a), 0);
-    total += vals[c];
-  });
-  const el = document.getElementById('barList');
-  if (total === 0) { el.innerHTML = '<div class="empty"><p>Belum ada data</p></div>'; return; }
-  el.innerHTML = categories.map(c => {
-    const pct = total > 0 ? (vals[c] / total * 100) : 0;
-    return `<div class="bar-item">
-      <div class="bar-header">
-        <span class="bar-name">${CATEGORY_META[c].icon} ${CATEGORY_META[c].label}</span>
-        <span class="bar-val">Rp ${fmt(vals[c])}</span>
-      </div>
-      <div class="bar-track">
-        <div class="bar-fill" style="width:${pct}%;background:${CATEGORY_META[c].color}"></div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function renderAssets() {
-  const filtered = activeTab === 'all' ? assets : assets.filter(a => a.category === activeTab);
-  const el = document.getElementById('assetList');
-
-  // Kotak Info Tabungan
-  const sibEl = document.getElementById('savingsInfoBox');
-  if (activeTab === 'savings') {
-    sibEl.style.display = 'flex';
-    const savingsAssets = assets.filter(a => a.category === 'savings');
-    
-    // Hitung total bunga yang didapat
-    const totalInt = savingsAssets.reduce((s, a) => {
-      const months = a.months || 0;
-      const annualRate = a.interestRate || 0;
-      const ratePerMonth = (annualRate / 100) / 12;
-      return s + (a.amount * Math.pow(1 + ratePerMonth, months) - a.amount);
-    }, 0);
-    document.getElementById('totalInterest').textContent = fmtFull(totalInt);
-
-    // Hitung rata-rata bunga per tahun
-    const totalPrincipal = savingsAssets.reduce((s,a) => s + a.amount, 0);
-    const avgRate = totalPrincipal > 0
-      ? savingsAssets.reduce((s,a) => s + (a.interestRate||0) * a.amount, 0) / totalPrincipal
-      : 0;
-    document.getElementById('avgRateLabel').textContent = avgRate > 0 ? `${avgRate.toFixed(2)}% p.a` : '— % p.a';
-  } else {
-    sibEl.style.display = 'none';
-  }
-
-  if (filtered.length === 0) {
-    el.innerHTML = `<div class="empty"><div class="e-icon">📭</div><p>Belum ada aset di kategori ini.<br>Tap tombol + untuk menambahkan.</p></div>`;
-    return;
-  }
-
-  if (activeTab === 'all') {
-    const groups = ['crypto','gold','stock','savings','cash'];
-    let html = '';
-    groups.forEach(cat => {
-      const items = assets.filter(a => a.category === cat);
-      if (!items.length) return;
-      html += `<div class="section-label">${CATEGORY_META[cat].icon} ${CATEGORY_META[cat].label}</div>`;
-      html += items.map(a => assetCardHTML(a)).join('');
-    });
-    el.innerHTML = html;
-  } else {
-    el.innerHTML = filtered.map(a => assetCardHTML(a)).join('');
-  }
-}
-
-function assetCardHTML(a) {
-  const val = getAssetValueIDR(a);
-  const pnl = getPnLPct(a);
-  const meta = CATEGORY_META[a.category];
-  let sub = '';
-
-  if (a.category === 'crypto') {
-    const p = prices[a.symbol?.toUpperCase()] || a.manualPrice || 0;
-    sub = `${a.amount} ${a.symbol?.toUpperCase()} · Rp ${fmt(p)}/unit`;
-  } else if (a.category === 'gold') {
-    const p = prices['XAU'] || goldPriceIDR;
-    sub = `${a.amount} gram · Rp ${fmt(p)}/gram`;
-  } else if (a.category === 'stock') {
-    const p = stockPrices[a.symbol?.toUpperCase()] || a.manualPrice || 0;
-    sub = `${a.amount} lot · Rp ${fmt(p)}/lembar`;
-  } else if (a.category === 'savings') {
-    const rate = a.interestRate || 0;
-    sub = `${a.months || 0} bln berjalan · Bunga ${rate}% p.a`;
-  } else if (a.category === 'cash') {
-    sub = `${a.currency || 'IDR'} ${fmt(a.amount, a.currency === 'USD' ? 2 : 0)}`;
-  }
-
-  const pnlHtml = pnl !== null
-    ? `<span class="asset-change ${pnl>=0?'pos':'neg'}">${pnl>=0?'▲':'▼'} ${Math.abs(pnl).toFixed(2)}%</span>`
-    : `<span class="asset-change neu">—</span>`;
-
-  return `<div class="asset-card">
-    <div class="asset-icon" style="background:${meta.color}22;color:${meta.color}">${meta.icon}</div>
-    <div class="asset-info">
-      <div class="asset-name">${a.name || a.symbol || meta.label}</div>
-      <div class="asset-sub">${sub}</div>
-    </div>
-    <div class="asset-right">
-      <div class="asset-value-wrap">
-        <div class="asset-value">Rp ${fmt(val)}</div>
-        ${pnlHtml}
-      </div>
-    </div>
-    <div class="asset-actions">
-      <div class="btn-icon" onclick="openEdit('${a.id}')" title="Edit">✏️</div>
-      <div class="btn-icon del" onclick="deleteAsset('${a.id}')" title="Hapus">🗑</div>
-    </div>
-  </div>`;
-}
-
-function renderTicker() {
-  const tickerItems = [
-    { name: 'USD/IDR', val: `Rp ${fmt(usdIdr,0)}` },
-    { name: 'EMAS', val: `Rp ${fmt(prices['XAU']||goldPriceIDR)}/g` },
-    { name: 'BTC', val: `Rp ${fmt(prices['BTC']||0)}` },
-    { name: 'ETH', val: `Rp ${fmt(prices['ETH']||0)}` },
-    { name: 'BNB', val: `Rp ${fmt(prices['BNB']||0)}` },
-    { name: 'SOL', val: `Rp ${fmt(prices['SOL']||0)}` },
-    { name: 'XRP', val: `Rp ${fmt(prices['XRP']||0)}` },
-    { name: 'DOGE', val: `Rp ${fmt(prices['DOGE']||0)}` },
-  ];
-  const html = [...tickerItems, ...tickerItems].map(t =>
-    `<div class="ticker-item"><span class="ticker-name">${t.name}</span><span class="ticker-price">${t.val}</span></div>`
-  ).join('');
-  document.getElementById('tickerScroll').innerHTML = html;
-}
-
-// ============================================================
-// TABS
-// ============================================================
-function switchTab(tab, btn) {
-  activeTab = tab;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const labels = { all:'Semua Aset', crypto:'Crypto', gold:'Emas', stock:'Saham', savings:'Tabungan & Deposito', cash:'Kas & Tunai' };
-  document.getElementById('assetTabLabel').textContent = labels[tab];
-  renderAssets();
-}
-
-// ============================================================
-// MODAL & FORM LOGIC
-// ============================================================
-function onCategoryChange() {
-  const cat = document.getElementById('fCategory').value;
-  const buyGrp   = document.getElementById('fBuyPriceGroup');
-  const monthsGrp= document.getElementById('fMonthsGroup');
-  const rateGrp  = document.getElementById('fRateGroup');
-  const amtLabel = document.getElementById('fAmountLabel');
-  const curGrp   = document.getElementById('fCurrencyGroup');
-  const nameGrp  = document.getElementById('fNameGroup');
-  const buyLabel = document.getElementById('fBuyPriceLabel');
-  const datalist = document.getElementById('symbolSuggest');
-
-  // Reset visibility
-  monthsGrp.style.display = 'none';
-  rateGrp.style.display = 'none';
-  buyGrp.style.display = 'block';
-  curGrp.style.display = 'none';
-  nameGrp.style.display = 'block';
-
-  if (cat === 'gold') {
-    amtLabel.textContent = 'Jumlah (gram)';
-    buyLabel.textContent = 'Harga Beli per Gram (IDR)';
-    document.getElementById('fName').value = 'Emas Antam/Digital';
-    nameGrp.style.display = 'none';
-  } else if (cat === 'stock') {
-    amtLabel.textContent = 'Jumlah (lot)';
-    buyLabel.textContent = 'Harga Beli per Lembar (IDR)';
-    document.getElementById('fName').placeholder = 'e.g. BBRI, BBCA, GOTO';
-    datalist.innerHTML = '';
-  } else if (cat === 'crypto') {
-    amtLabel.textContent = 'Jumlah (koin)';
-    buyLabel.textContent = 'Harga Beli per Unit (IDR)';
-    document.getElementById('fName').placeholder = 'e.g. BTC, ETH, SOL';
-    datalist.innerHTML = Object.values(CRYPTO_MAP).map(s => `<option value="${s}">`).join('');
-  } else if (cat === 'savings') {
-    amtLabel.textContent = 'Pokok Tabungan (IDR)';
-    document.getElementById('fName').placeholder = 'e.g. Deposito BCA, Rekening Mandiri';
-    buyGrp.style.display = 'none';
-    monthsGrp.style.display = 'block';
-    rateGrp.style.display = 'block';
-    curGrp.style.display = 'block';
-    datalist.innerHTML = '';
-  } else if (cat === 'cash') {
-    amtLabel.textContent = 'Jumlah Saldo';
-    buyLabel.textContent = '';
-    document.getElementById('fName').placeholder = 'e.g. Dompet, GoPay, OVO';
-    buyGrp.style.display = 'none';
-    curGrp.style.display = 'block';
-    datalist.innerHTML = '';
-  }
-}
-
-function openModal() {
-  editMode = false;
-  document.getElementById('editId').value = '';
-  document.getElementById('modalTitle').textContent = 'Tambah Aset Baru';
-  document.getElementById('fCategory').value = 'crypto';
-  document.getElementById('fName').value = '';
-  document.getElementById('fAmount').value = '';
-  document.getElementById('fBuyPrice').value = '';
-  document.getElementById('fMonths').value = '';
-  document.getElementById('fRate').value = '';
-  document.getElementById('fCurrency').value = 'IDR';
-  onCategoryChange();
-  document.getElementById('overlay').classList.add('show');
-}
-
-function openEdit(id) {
-  const a = assets.find(x => x.id === id);
-  if (!a) return;
-  editMode = true;
-  document.getElementById('editId').value = id;
-  document.getElementById('modalTitle').textContent = 'Edit Aset';
-  document.getElementById('fCategory').value = a.category;
-  onCategoryChange();
-  document.getElementById('fName').value = a.name || a.symbol || '';
-  document.getElementById('fAmount').value = a.amount;
-  document.getElementById('fBuyPrice').value = a.buyPrice || '';
-  document.getElementById('fMonths').value = a.months || '';
-  document.getElementById('fRate').value = a.interestRate || '';
-  document.getElementById('fCurrency').value = a.currency || 'IDR';
-  document.getElementById('overlay').classList.add('show');
-}
-
-function closeModal() {
-  document.getElementById('overlay').classList.remove('show');
-}
-
-function closeOnOverlay(e) {
-  if (e.target === document.getElementById('overlay')) closeModal();
-}
-
-function saveAsset() {
-  const cat      = document.getElementById('fCategory').value;
-  const name     = document.getElementById('fName').value.trim();
-  const amount   = parseFloat(document.getElementById('fAmount').value);
-  const buyPrice = parseFloat(document.getElementById('fBuyPrice').value) || 0;
-  const months   = parseInt(document.getElementById('fMonths').value) || 0;
-  const rate     = parseFloat(document.getElementById('fRate').value) || 0; 
-  const currency = document.getElementById('fCurrency').value;
-
-  if (!amount || amount <= 0) { showToast('⚠️ Masukkan jumlah aset yang valid'); return; }
-
-  const id = document.getElementById('editId').value || Date.now().toString();
-  const asset = { id, category: cat, amount, buyPrice, currency };
-
-  if (cat === 'gold') {
-    asset.name = name || 'Emas';
-    asset.symbol = 'XAU';
-  } else if (cat === 'crypto') {
-    asset.symbol = name.toUpperCase();
-    asset.name = name.toUpperCase();
-    asset.manualPrice = buyPrice;
-  } else if (cat === 'stock') {
-    asset.symbol = name.toUpperCase();
-    asset.name = name.toUpperCase();
-    asset.manualPrice = buyPrice;
-    fetchStockPrice(name.toUpperCase());
-  } else if (cat === 'savings') {
-    asset.name = name || 'Tabungan';
-    asset.months = months;
-    asset.interestRate = rate; // Bunga per Tahun
-  } else {
-    asset.name = name || 'Kas';
-  }
-
-  if (editMode) {
-    const idx = assets.findIndex(x => x.id === id);
-    if (idx > -1) assets[idx] = asset;
-  } else {
-    assets.push(asset);
-  }
-
-  save();
-  closeModal();
-  renderAll();
-  showToast(editMode ? '✅ Aset berhasil diperbarui' : '✅ Aset berhasil ditambahkan');
-}
-
-function deleteAsset(id) {
-  if (!confirm('Yakin ingin menghapus aset ini dari portofolio?')) return;
-  assets = assets.filter(a => a.id !== id);
-  save();
-  renderAll();
-  showToast('🗑 Aset telah dihapus');
-}
-
-function save() {
-  localStorage.setItem('porto_assets', JSON.stringify(assets));
-}
-
-// ============================================================
-// STOCK PRICE FETCHING (Yahoo Finance via Proxy)
-// ============================================================
-async function fetchStockPrice(symbol) {
-  try {
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}.JK?interval=1d&range=1d`;
-    const proxy = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-    const res = await fetch(proxy);
-    if (res.ok) {
-      const data = await res.json();
-      const parsed = JSON.parse(data.contents);
-      const price = parsed?.chart?.result?.[0]?.meta?.regularMarketPrice;
-      if (price) {
-        stockPrices[symbol] = price;
-        renderAll();
-      }
-    }
-  } catch(e) { console.log(`Gagal mengambil data saham ${symbol}`); }
-}
-
-// ============================================================
-// UI FEEDBACK (TOAST)
-// ============================================================
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2800);
-}
-
-// ============================================================
-// INITIALIZATION
-// ============================================================
-async function initStocks() {
-  const stocks = assets.filter(a => a.category === 'stock');
-  for (const s of stocks) {
-    await fetchStockPrice(s.symbol);
-  }
-}
-
-// Migrasi data lama untuk sistem bunga baru (dari format per-bulan ke per-tahun)
-assets = assets.map(a => {
+function getAssetValueIDR(a) {
+  if (a.category === 'cash') return a.currency === 'USD' ? a.amount * usdIdr : a.amount;
   if (a.category === 'savings') {
-    if (a.interestRate === undefined || a.interestRate === null) {
-      a.interestRate = 0; // Default kosong, biarkan user mengedit
-    } else if (a.interestRate < 1) { 
-      // Jika data lama menggunakan rate < 1 (misal 0.5 karena anggapannya per bulan), 
-      // kita kalikan 12 untuk jadi per tahun
-      a.interestRate = a.interestRate * 12; 
-    }
+    const rate = (a.interestRate || 0.5) / 100;
+    const total = a.amount * Math.pow(1 + rate, a.months || 0);
+    return a.currency === 'USD' ? total * usdIdr : total;
   }
-  return a;
-});
-save();
-
-fetchPrices();
-initStocks();
-setInterval(fetchPrices, 60000); // refresh harga tiap 60 detik
-
-renderAll();
-</script>
-</body>
-</html>
+  if (a.category === 'gold') return a.amount * (prices['XAU'] || goldPriceIDR);
+  if (a.category === 'crypto') {
+    const p = prices[a.symbol?.toUpperCase()];
+    return p ? a.amount * p : a.amount * (a.manualPrice || 0);
+  }
+  if (a.category === 'stock') {
+    const p = stockPrices[a.symbol?.toUpper
